@@ -1,0 +1,183 @@
+/* Leave placement and flipping to the SDK. In short landscape viewports only
+   overlap the anchor by what is needed to keep a row and the actions usable. */
+.dropdown {
+  --menu-min: 108px;
+  --offset: max(0px, 100% - var(--available-height));
+  --shift: calc(-1 * var(--offset));
+  --enter: -16px;
+  width: min(348px, var(--available-width), 100vw - 16px);
+  max-height: min(100dvh - 16px, max(var(--menu-min), var(--available-height)));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin: 0;
+  padding: 14px;
+  gap: 12px;
+  border-radius: 18px;
+  border: 1px solid #ffffff24;
+  background: #22232f;
+  box-shadow: 0 9px 26px #05061166;
+  color: #f7f7ff;
+  font-size: 15px;
+  text-align: left;
+  line-height: 1.4;
+  outline: none;
+  transform-origin: var(--transform-origin);
+  transform: translateY(var(--shift));
+}
+.dropdown[data-side='top'] {
+  --shift: var(--offset);
+  --enter: 16px;
+}
+.dropdown[data-ending-style] {
+  pointer-events: none;
+}
+.picker-panel {
+  padding: 6px;
+  border-radius: 16px;
+  width: min(max(var(--anchor-width), 124px), var(--available-width), 100vw - 16px);
+}
+.picker-search {
+  --menu-min: 134px;
+  --list-height: 264px;
+  width: min(max(var(--anchor-width), 286px), var(--available-width), 100vw - 16px);
+}
+.picker-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 12px;
+  background: #1d202b;
+  color: #f7f7ff;
+  border-radius: 12px;
+  border: 1px solid #ffffff29;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+}
+.picker-trigger > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.picker-trigger[aria-expanded='true'] {
+  border-color: var(--accent);
+}
+.picker-trigger > svg {
+  color: #c3c5d6;
+}
+.picker-trigger[aria-expanded='true'] > svg,
+.number-picker[aria-expanded='true'] svg,
+.menu-trigger[aria-expanded='true'] .menu-arrow {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The top layer can skip the initial style frame in WebKit. Keyframes
+     run from the first visible frame without forcing a synchronous layout. */
+  @keyframes dropdown-slide {
+    from {
+      opacity: 0;
+      transform: translate3d(0, calc(var(--shift) + var(--enter)), 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, var(--shift), 0);
+    }
+  }
+  .dropdown[data-open] {
+    animation: dropdown-slide 180ms cubic-bezier(0.18, 0.78, 0.24, 1) both;
+  }
+  .dropdown[data-ending-style] {
+    animation: dropdown-hide 125ms ease-in both;
+  }
+  @keyframes dropdown-hide {
+    to {
+      opacity: 0;
+      transform: translate3d(0, calc(var(--shift) + var(--enter)), 0);
+    }
+  }
+  .picker-trigger > svg,
+  .number-picker svg,
+  .menu-arrow {
+    transition: transform 160ms ease-out;
+  }
+}
+.plan-menu {
+  --list-height: 310px;
+  --menu-min: 174px;
+  gap: 6px;
+  padding: 12px;
+}
+.plan-menu .text-btn {
+  min-height: 44px;
+  text-align: center;
+  border-top: 1px solid var(--stroke);
+}
+.weight-picker {
+  width: min(max(var(--anchor-width), 278px), var(--available-width), 100vw - 16px);
+  --menu-min: 145px;
+  gap: 6px;
+}
+.manual-weight {
+  flex: none;
+  border-bottom: 1px solid var(--stroke);
+  padding: 2px 2px 8px;
+}
+.manual-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.manual-row input {
+  min-width: 0;
+  width: 100%;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: #11131d;
+  border: 1px solid var(--stroke);
+  color: inherit;
+  font-size: 16px;
+}
+.manual-row input::placeholder {
+  color: #b7b8ca;
+}
+.manual-row :focus-visible {
+  outline-offset: -2px;
+}
+.manual-row > span {
+  color: #cbccdd;
+  margin-inline: 3px;
+}
+.manual-row [role='group'] {
+  flex: none;
+  display: flex;
+  background: #171921;
+  border-radius: 10px;
+}
+.manual-row button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 44px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.manual-row button[aria-pressed='true'] {
+  background: #544679;
+  color: #fff;
+}
+.manual-row .apply-weight {
+  width: 44px;
+  background: #bda8ff;
+  color: #170e2c;
+}
+.manual-weight p {
+  margin: 6px 4px 0;
+  font-size: 13px;
+}

@@ -1,0 +1,123 @@
+.coach {
+  background: linear-gradient(145deg, #262137, #171824 48%);
+  padding-block: 12px;
+}
+.coach-toggle {
+  width: 100%;
+  text-align: left;
+  min-height: 48px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.coach-toggle span {
+  flex: 1;
+  min-width: 0;
+}
+.coach-toggle svg,
+.coach-ask svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.coach-toggle small {
+  font-size: 12px;
+  font-weight: 450;
+  letter-spacing: 0;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+.coach [aria-expanded='true'] > svg:last-child,
+.coach-start [aria-expanded='true'] > svg {
+  transform: rotate(180deg);
+}
+.coach-tabs,
+.coach-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+.coach-tabs {
+  border-radius: 20px;
+  background: #11121d;
+  padding: 4px;
+  margin-block: 16px;
+}
+.coach-tabs button {
+  border-radius: 16px;
+  font-size: 13px;
+  min-height: 40px;
+  color: #c5c3d5;
+  font-weight: 560;
+}
+.coach-tabs [aria-pressed='true'] {
+  background: #534476;
+  color: #fff;
+}
+.coach-numbers {
+  padding-block: 8px;
+  grid-template-columns: 1fr 1fr 1.3fr;
+}
+.coach-numbers b {
+  font-size: clamp(15px, 4.8vw, 24px);
+  font-variant-numeric: tabular-nums;
+}
+.coach-form,
+.coach-day,
+.coach-light,
+.coach-week,
+.coach-start {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.coach-form,
+.coach-week,
+.coach-light {
+  padding-bottom: 6px;
+}
+.coach-day {
+  padding: 12px;
+  gap: 6px;
+  background: #10111b;
+  border-radius: 14px;
+}
+.coach-day div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.coach-day div span:last-child {
+  white-space: nowrap;
+  color: #d7c9ff;
+  font-variant-numeric: tabular-nums;
+}
+.coach-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.coach-ask {
+  border-top: 1px solid var(--stroke);
+  padding-block: 6px;
+}
+.coach-ask p {
+  padding-top: 10px;
+  white-space: pre-line;
+}
+.coach-ask small,
+.coach small,
+.coach-start small {
+  display: block;
+  line-height: 1.45;
+}
+.coach-start span {
+  color: #d5c2ff;
+  white-space: nowrap;
+}
+.coach-start small {
+  margin-top: 4px;
+}
+.coach-start {
+  margin-bottom: 12px;
+}

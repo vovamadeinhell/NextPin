@@ -1,0 +1,180 @@
+.analysis.stack {
+  padding: 16px;
+  gap: 10px;
+  border: 1px solid #c5adff26;
+  background: radial-gradient(ellipse at top left, #795fb824, transparent 80%), #171724;
+  border-radius: 19px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.analysis h3 {
+  gap: 8px;
+  font-size: 16px;
+}
+.analysis h3 small {
+  margin-left: auto;
+}
+@media (max-width: 600px) {
+  .app-shell .finished {
+    margin-block: 0 16px;
+    gap: 12px;
+  }
+  .finished h1 {
+    font-size: clamp(21px, 6.5vw, 27px);
+  }
+}
+.analysis h3 svg,
+.review-station svg {
+  color: #c7b2ff;
+}
+.analysis p {
+  white-space: pre-wrap;
+  line-height: 1.5;
+  color: #e5e3f3;
+}
+.analysis .warning {
+  color: #ffb9a7;
+}
+.analysis .muted {
+  color: #c1b7dd;
+}
+.review-response:empty {
+  display: none;
+}
+.review-response > * + * {
+  margin-top: 10px;
+}
+.review-start,
+.review-prompts button {
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 570;
+  background: #ffffff0b;
+  border: 1px solid #ffffff14;
+  min-height: 42px;
+  padding: 8px 10px;
+}
+.review-start {
+  font-size: 14px;
+  color: #fff;
+  background: #413560;
+}
+.review-prompts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.review-prompts button {
+  padding-inline: 5px;
+}
+.review-prompts button[aria-pressed='true'],
+.review-prompts button[aria-expanded='true'] {
+  color: #e2d7ff;
+  background: #af92ff27;
+  border-color: #af92ff55;
+}
+.exercise-review {
+  padding: 17px;
+  background: #0e101bd9;
+  border-radius: 19px;
+  border: 1px solid var(--stroke);
+  container-type: inline-size;
+}
+.exercise-review > p {
+  font-size: 13px;
+  margin: 4px 0 12px;
+}
+.exercise-review li {
+  border-top: 1px solid var(--stroke);
+  padding-bottom: 14px;
+}
+.exercise-review li:last-child {
+  padding-bottom: 0;
+}
+.review-station {
+  width: 100%;
+  font-weight: 610;
+  min-height: 44px;
+  padding-block: 10px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.review-comparison {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.review-comparison svg {
+  color: var(--muted);
+}
+.review-comparison small {
+  margin-bottom: 2px;
+}
+.review-comparison strong {
+  color: #cfbfff;
+}
+.review-target {
+  font-size: 13px;
+  margin: 10px 0 4px;
+  color: #d1d1e2;
+}
+.review-target b {
+  color: var(--mint);
+  white-space: nowrap;
+}
+.exercise-review button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+@container (max-width: 240px) {
+  .review-comparison {
+    font-size: 13px;
+    gap: 6px;
+  }
+}
+
+.session-comparison {
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--stroke);
+  background: #141620;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.np-log .session-comparison {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--stroke);
+  border-radius: 0;
+  padding: 12px 0 0;
+}
+.session-comparison h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+.session-comparison table {
+  margin-top: 10px;
+  width: 100%;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+.session-comparison th {
+  color: var(--muted);
+  font-weight: 500;
+}
+.session-comparison :is(th, td) {
+  padding: 6px 0;
+  text-align: right;
+}
+.session-comparison tbody tr {
+  border-top: 1px solid var(--stroke);
+}
+.session-comparison th[scope='row'] {
+  text-align: left;
+}
+.session-comparison tbody td:last-child {
+  font-weight: 650;
+  color: #cfbeff;
+}

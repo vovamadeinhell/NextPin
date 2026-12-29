@@ -1,0 +1,301 @@
+.search-area {
+  position: relative;
+  z-index: 5;
+  border-radius: 26px;
+  background: linear-gradient(95deg, #393052, #1d1f30);
+}
+.search-area:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.search-area input:focus-visible {
+  outline: none;
+}
+.search-area input + span {
+  color: #bfc0d0;
+}
+.gym-grid .directory {
+  gap: 10px;
+  grid-template-rows: auto auto minmax(128px, 1fr);
+  max-height: clamp(420px, 73dvh, 810px);
+  scroll-margin-block: 12px;
+}
+.directory-heading h2 span {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 500;
+  margin-left: 4px;
+}
+.zone-filters .muted {
+  margin-top: 10px;
+  font-size: 13px;
+}
+.equipment-list {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #5c5175 transparent;
+}
+.catalog-item {
+  font-size: 14px;
+  font-weight: 530;
+  text-align: left;
+  width: 100%;
+  border-bottom: 1px solid var(--stroke);
+  padding: 12px 4px;
+  overflow-wrap: anywhere;
+}
+.equipment-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid var(--stroke);
+}
+.equipment-row:last-child,
+.equipment-row .catalog-item {
+  border-bottom: none;
+}
+.equipment-row .catalog-item {
+  flex: 1;
+  min-width: 0;
+}
+.catalog-item:not(:disabled):is(:hover, :focus-visible) {
+  background: #ac94ff12;
+}
+.gym .catalog-item:focus-visible {
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+.catalog-item[aria-pressed='false'] {
+  color: var(--muted);
+}
+.catalog-item svg {
+  width: 18px;
+  color: var(--accent);
+}
+.catalog-item small {
+  margin-top: 3px;
+}
+.gym-grid.starting {
+  grid-template-columns: minmax(330px, 1fr) minmax(0, 1.4fr);
+}
+.gym-grid.starting .directory {
+  grid-column: 2;
+  grid-row: 1;
+}
+/* Deeply nested auto-sized grids make WebKit remeasure the whole form
+   when focus moves into the menu. Only the paired fields need a grid. */
+.gym-tools,
+.custom-station {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 16px;
+}
+#programs,
+.custom-station {
+  gap: 12px;
+  scroll-margin-block: 12px;
+}
+#programs .muted,
+.custom-station p,
+.custom-station legend {
+  font-size: 13px;
+}
+#programs .catalog-item .row {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+#programs [aria-expanded='true'] {
+  color: var(--accent);
+}
+#programs [aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.program-detail {
+  display: grid;
+  gap: 14px;
+  padding-block: 14px;
+  font-size: 14px;
+  color: #d5d5e6;
+  border-bottom: 1px solid var(--stroke);
+}
+.program-detail ol {
+  list-style: decimal;
+  padding-left: 26px;
+  line-height: 1.65;
+}
+.program-detail li::marker {
+  color: var(--muted);
+}
+.custom-grid,
+.custom-actions,
+.plate-options {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+}
+.custom-grid .field:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.custom-station .custom-kind {
+  margin-top: -6px;
+  color: var(--muted);
+}
+.plate-options {
+  margin-top: 6px;
+  grid-template-columns: repeat(auto-fit, minmax(65px, 1fr));
+  gap: 8px;
+}
+.plate-options label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  font-size: 13px;
+  background: #ffffff08;
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.plate-options label:has(:checked) {
+  color: #e1d5ff;
+  border-color: #ac97ff66;
+  background: #a68af922;
+}
+.plate-options input {
+  accent-color: var(--accent);
+}
+@container (max-width:920px) {
+  .gym {
+    max-width: 680px;
+    margin-inline: auto;
+  }
+  .gym-grid.starting {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gym-grid.starting .directory {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .gym-grid .directory {
+    max-height: max(395px, 55dvh);
+  }
+}
+@container (max-width:355px) {
+  .directory-heading .text-btn {
+    font-size: 13px;
+  }
+  .directory-heading h2 {
+    font-size: 16px;
+  }
+}
+.gym .gym-grid {
+  width: 100%;
+}
+.gym .search-area input::placeholder {
+  color: #bec0d2;
+}
+.gym .search-area [role='listbox'] {
+  max-height: min(320px, 48dvh);
+}
+.gym .directory .text-btn {
+  min-height: 44px;
+}
+@media (max-height: 560px) {
+  .gym .search-area:focus-within {
+    scroll-margin-block: 10px;
+  }
+  .gym .search-area [role='listbox'] {
+    max-height: min(240px, 42dvh);
+  }
+}
+.gym .search-area [role='option'] .truncate {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.gym .search-area [role='option'] > span:last-child:not(.min-w-0) {
+  opacity: 0.8;
+}
+@container (max-width: 430px) {
+  .gym .search-area [role='option'] > span:nth-child(3) {
+    display: none;
+  }
+}
+.venue-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: #d3c9ee;
+}
+.venue-tools > strong,
+.venue-tools > .picker-trigger {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.venue-tools > strong {
+  padding-inline: 6px;
+}
+.venue-tools > button:not(.picker-trigger),
+.station-tool {
+  min-width: 40px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: #b6b7cd;
+}
+.venue-tools > button[aria-pressed='true'],
+.station-tool[aria-checked='true'],
+.station-tool[aria-expanded='true'] {
+  color: #c6adff;
+  background: #b694ff1f;
+}
+.venue form {
+  border-bottom: 1px solid var(--stroke);
+  padding-block: 10px;
+}
+.equipment-row {
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.station-thumb {
+  width: 34px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.station-photo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  flex-basis: 100%;
+  padding: 8px 0 15px;
+}
+.station-photo img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #10111a;
+}
+.station-photo label {
+  position: relative;
+  cursor: pointer;
+}
+.station-photo label:focus-within {
+  outline: 2px solid var(--accent);
+}
+.station-photo input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}

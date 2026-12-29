@@ -1,0 +1,225 @@
+.gym-heading {
+  margin: 0 0 18px;
+  flex-wrap: wrap;
+}
+.program-library {
+  max-width: 660px;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.program-library .text-btn {
+  min-height: 44px;
+  gap: 6px;
+}
+.program-back {
+  margin-top: -9px;
+  margin-bottom: 6px;
+}
+.program-library .program-title input {
+  font-size: 16px;
+  min-height: 48px;
+}
+.program-help {
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.program-library .program-plans {
+  padding-block: 4px;
+}
+.program-item + .program-item {
+  border-top: 1px solid var(--stroke);
+}
+.program-name {
+  padding-block: 15px;
+  text-align: left;
+  width: 100%;
+  font-size: 17px;
+  font-weight: 620;
+  letter-spacing: -0.018em;
+  scroll-margin-top: 12px;
+}
+.program-name small,
+.program-entry small {
+  margin-top: 4px;
+  font-size: 13px;
+  letter-spacing: normal;
+}
+.program-entry svg,
+.program-name svg {
+  margin-left: auto;
+  color: var(--accent);
+}
+.program-entry[aria-expanded='true'] svg,
+.program-name[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.program-preview {
+  font-size: 14px;
+  padding-bottom: 6px;
+}
+.program-preview li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding-block: 10px;
+  border-top: 1px solid var(--stroke);
+  font-weight: 530;
+}
+.program-preview > ol,
+.program-preview p {
+  margin-bottom: 12px;
+}
+.program-preview > .row {
+  margin-top: 6px;
+}
+.program-index {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 24px;
+  color: var(--accent);
+  min-width: 24px;
+}
+.program-target {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: #d9caff;
+  font-weight: 600;
+}
+.program-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  align-items: center;
+  gap: 12px;
+}
+.program-actions > button {
+  min-height: 48px;
+}
+.program-builder > .row > span,
+.program-tip {
+  font-size: 13px;
+}
+.program-tip,
+.program-builder .program-help {
+  margin-top: 8px;
+}
+.program-add {
+  margin-top: 14px;
+  width: 100%;
+  min-height: 46px;
+  background: #292639;
+  border-radius: 14px;
+  justify-content: center;
+  color: #dbceff;
+  font-size: 14px;
+  font-weight: 570;
+}
+.program-order {
+  margin-top: 12px;
+}
+.program-order li {
+  position: relative;
+  border-top: 1px solid var(--stroke);
+  scroll-margin-block: 14px;
+}
+.program-order li[data-lifted] {
+  z-index: 1;
+  border-radius: 14px;
+  background: #2a263e;
+  box-shadow: 0 12px 24px #02030c55;
+  border-color: transparent;
+}
+.program-order[data-dragging] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.program-row {
+  display: flex;
+  align-items: stretch;
+}
+.program-grip {
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  color: var(--muted);
+  margin-left: -9px;
+  width: 44px;
+  flex: none;
+}
+.program-grip:active {
+  cursor: grabbing;
+}
+.program-entry {
+  flex: 1;
+  text-align: left;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 570;
+  padding-block: 13px;
+  line-height: 1.35;
+}
+.program-entry .program-index {
+  background: #2c283f;
+  border-radius: 8px;
+}
+.goal-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.goal-editor {
+  padding-bottom: 4px;
+}
+.program-edit-actions {
+  gap: 18px;
+  margin-top: 5px;
+}
+.program-edit-actions .danger {
+  margin-left: auto;
+}
+@container (max-width:555px) {
+  .goal-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .goal-fields .field:last-child {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+@container (max-width:355px) {
+  .program-entry {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .program-entry small {
+    font-size: 12px;
+  }
+  .program-edit-actions {
+    gap: 10px;
+  }
+  .program-edit-actions .text-btn {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .program-grip {
+    margin-left: -12px;
+  }
+  .program-library .program-builder > .row > span {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .program-order[data-dragging] li:not([data-lifted]) {
+    transition: transform 135ms ease-out;
+  }
+  .program-name svg,
+  .program-entry svg {
+    transition: transform 150ms ease-out;
+  }
+}

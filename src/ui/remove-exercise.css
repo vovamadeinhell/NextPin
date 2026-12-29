@@ -1,0 +1,52 @@
+.plan-menu-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+.plan-menu-actions > .text-btn {
+  font-size: 13px;
+  flex: 1;
+  line-height: 1.25;
+}
+.plan-menu-actions .remove-link {
+  color: #ffb6ae;
+}
+.plan-heading .plan-tools {
+  gap: 6px;
+  flex-shrink: 0;
+}
+.remove-trigger {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  color: #ffb6ae;
+  background: #ffab9d0d;
+  border-radius: 50%;
+}
+.remove-trigger:focus-visible,
+.plan-menu-actions > button:focus-visible {
+  outline-offset: -2px;
+}
+.remove-trigger[aria-expanded='true'],
+.remove-trigger:hover {
+  background: #ffab9d21;
+}
+.dropdown.remove-panel {
+  --menu-min: 228px;
+  gap: 10px;
+  padding: 12px;
+}
+.remove-panel .setup-form {
+  max-height: 290px;
+  overflow-wrap: anywhere;
+}
+.remove-panel p {
+  color: #c6c7d6;
+  font-size: 14px;
+}
+.remove-panel .setup-actions button:last-child:not(:only-child) {
+  background: #ffb6ae;
+  color: #411510;
+}

@@ -1,0 +1,259 @@
+.np-diary {
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.np-diary-grid {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+.np-diary-tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+  background: radial-gradient(ellipse closest-side at 50% 40%, #5434845c, transparent);
+}
+.np-diary .stack,
+.np-diary .stack > *,
+.np-diary .panel {
+  min-width: 0;
+}
+.np-diary .np-history {
+  background: radial-gradient(ellipse 80% 260px at 85% 0, #6747ae3b, transparent), #12141c;
+}
+.np-diary .np-strength {
+  background: radial-gradient(ellipse at 16% 5%, #49387747, transparent 65%), #12141c;
+}
+.np-diary .np-measures {
+  background: radial-gradient(ellipse at 95% 0, #266a5b35, transparent 70%), #12141c;
+}
+.np-diary .muted {
+  line-height: 1.5;
+  font-size: 13px;
+}
+.np-diary .np-total {
+  margin-top: 24px;
+  align-items: center;
+  gap: 15px;
+}
+.np-diary .np-total strong,
+.np-diary .np-trend strong {
+  font-size: clamp(32px, 4cqi, 42px);
+  line-height: 1;
+  font-weight: 680;
+  letter-spacing: -0.045em;
+}
+.np-diary .np-trend strong {
+  font-size: 29px;
+}
+.np-diary .np-trend > .between {
+  margin-bottom: 6px;
+  align-items: baseline;
+}
+.np-diary .np-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-block: 20px 24px;
+}
+.np-diary .np-totals > div {
+  flex: 1 1 0;
+  color: #b7b9ca;
+  font-size: 13px;
+}
+.np-diary .np-totals strong {
+  display: block;
+  font-size: 22px;
+  color: #cebdff;
+  letter-spacing: -0.03em;
+}
+.np-log {
+  border-top: 1px solid #ffffff14;
+  font-size: 14px;
+}
+.np-log summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 14px;
+  cursor: pointer;
+  list-style: none;
+}
+.np-log summary::-webkit-details-marker {
+  display: none;
+}
+.np-log summary:focus-visible {
+  outline: 2px solid #ad94ff;
+  border-radius: 6px;
+}
+.np-log summary > svg {
+  color: #b3b5c8;
+  flex-shrink: 0;
+}
+.np-log[open] summary > svg {
+  transform: rotate(180deg);
+}
+.np-log .np-log-day {
+  background: #ac96ff14;
+  color: #cebfff;
+  border-radius: 14px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-weight: 660;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.np-log[open] .np-log-day {
+  background: #ad94ff;
+  color: #14121e;
+}
+.np-log-name {
+  flex: 1;
+  color: #b3b5c8;
+  font-size: 13px;
+}
+.np-diary .np-log h3 {
+  margin-bottom: 3px;
+  color: #fafaff;
+  overflow-wrap: anywhere;
+}
+.np-log-name h3 {
+  color: #fcfcff;
+}
+.np-session {
+  padding: 6px 0 22px;
+}
+.np-session-actions {
+  row-gap: 0;
+  border-bottom: 1px solid var(--stroke);
+}
+.np-delete-workout {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-left: auto;
+  color: #ffb3bb;
+  font-size: 13px;
+  font-weight: 550;
+}
+.np-remove-session {
+  min-height: 44px;
+  padding: 8px 12px;
+  color: #ffb3bb;
+  background: #ff849013;
+  border: 1px solid #ff849030;
+  border-radius: 22px;
+  font-weight: 550;
+}
+.np-set {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding-block: 3px;
+}
+.np-set + .np-set {
+  border-top: 1px solid var(--stroke);
+}
+.np-set-details {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+}
+.np-set-details > span:nth-child(3) {
+  flex-basis: 100%;
+}
+.np-measure-list {
+  max-height: 360px;
+  overflow-y: auto;
+}
+.np-measure-list > div {
+  padding: 10px 6px;
+  border-bottom: 1px solid #ffffff14;
+  font-size: 13px;
+}
+.np-diary .np-measures .field,
+.np-diary .np-measures input {
+  min-width: 0;
+  width: 100%;
+}
+.np-diary .np-measures .field {
+  text-align: left;
+}
+@media (hover: hover) {
+  .np-log summary:hover h3,
+  .np-log summary:hover > svg {
+    color: #c1aaff;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .np-log summary > svg {
+    transition: transform 0.25s ease-out;
+  }
+  .np-session {
+    animation: np-open 0.25s ease-out;
+  }
+}
+@keyframes np-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@container (max-width: 760px) {
+  .np-diary-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width: 342px) {
+  .np-diary .np-totals {
+    gap: 8px;
+  }
+  .np-diary .np-totals > div {
+    font-size: 12px;
+  }
+}
+.np-measure-actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.np-measures input[aria-invalid='true'] {
+  border-color: #ffac9e;
+}
+.np-measures form .field {
+  overflow-wrap: anywhere;
+}
+.np-history {
+  container-type: inline-size;
+}
+.np-history .np-total strong,
+.np-diary .np-trend strong {
+  letter-spacing: -0.035em;
+}
+@container (max-width: 350px) {
+  .np-month-prefix {
+    display: none;
+  }
+  .np-diary .np-total {
+    margin-top: 16px;
+    gap: 8px;
+  }
+  .np-diary .np-total strong {
+    font-size: 30px;
+  }
+  .np-diary .np-totals {
+    padding-block: 16px;
+  }
+  .np-diary .np-totals > div {
+    font-size: 12px;
+  }
+}

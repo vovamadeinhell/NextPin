@@ -1,0 +1,124 @@
+.scale-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--stroke);
+  border-radius: 22px;
+  color: #e1d9ff;
+  background: #ffffff08;
+  font-size: 13px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.scale-trigger.compact {
+  flex: none;
+  width: 44px;
+  padding: 0;
+}
+.scale-trigger:is([aria-expanded='true'], [data-custom='true']) {
+  border-color: #ac97ff66;
+  background: #a68af922;
+}
+.scale-trigger.compact:focus-visible,
+.stack-settings .picker-trigger:focus-visible {
+  outline-offset: -2px;
+}
+.stack-settings.dropdown {
+  --menu-min: 244px;
+  padding: 12px;
+  gap: 10px;
+}
+.stack-settings .setup-form {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.stack-settings p {
+  font-size: 13px;
+}
+.stack-settings p:not(.warning) {
+  color: #c6c7d6;
+}
+.scale-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+}
+.stack-settings .field :is(input, textarea) {
+  font-size: 16px;
+}
+.stack-settings .setup-actions button:disabled {
+  opacity: 0.5;
+}
+.number-picker .stat-label svg {
+  display: inline;
+  vertical-align: baseline;
+  margin-left: 6px;
+  color: #c7b6fa;
+}
+.number-picker[aria-expanded='true'] .stat-label svg {
+  transform: none;
+}
+.weight-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  color: #c7c7d7;
+  font-size: 13px;
+}
+.weight-tools b {
+  white-space: nowrap;
+  color: #eee9ff;
+}
+.weight-tools .micro {
+  margin: 0;
+}
+.weight-tools .scale-trigger {
+  margin-inline-start: auto;
+}
+.matrix-dial {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #242530;
+  border: 1px solid var(--stroke);
+  border-radius: 22px;
+  padding: 2px;
+}
+.matrix-dial button {
+  border-radius: 22px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 550;
+  color: #dcddeb;
+}
+.matrix-dial button[aria-pressed='true'] {
+  color: white;
+  background: #554779;
+}
+.matrix-dial button:disabled {
+  opacity: 0.45;
+}
+@container (max-width:380px) {
+  .weight-tools .scale-trigger {
+    gap: 4px;
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  .matrix-dial button {
+    font-size: 12px;
+  }
+}
+@container (max-width:380px) {
+  .weight-tools .micro > div {
+    gap: 6px;
+  }
+  .weight-tools .micro label span {
+    font-size: 12px;
+  }
+}
