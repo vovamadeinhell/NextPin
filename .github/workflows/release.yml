@@ -1,0 +1,65 @@
+name: NextPin 1.0.0
+
+on:
+  push:
+    branches: [main]
+    paths: [docs/releases/v1.0.0.md]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.repository == 'vovamadeinhell/NextPin' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - run: npm run build:bothost
+      - run: npm run portable
+      - name: Package demo, catalog and Telegram artwork
+        run: |
+          (cd dist && zip -q -X -r ../release/NextPin-Pages.zip .)
+          (cd docs/botfather && zip -q -X ../../release/NextPin-BotFather.zip *)
+          cp docs/NextPin-catalog.csv release/
+          cd release
+          sha256sum NextPin* > SHA256SUMS.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nextpin
+          path: release/
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/releases
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: nextpin
+          path: release
+      - name: Publish v1.0.0 once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          (cd release && sha256sum --check SHA256SUMS.txt)
+          gh release create v1.0.0 release/* --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title 'NextPin 1.0.0 · Дневник силовых тренировок' \
+            --notes-file docs/releases/v1.0.0.md
