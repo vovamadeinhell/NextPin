@@ -1,3 +1,7 @@
+<p align="center">
+  <strong>Русский</strong> &nbsp; · &nbsp; <a href="README.en.md">English</a>
+</p>
+
 <a href="https://vovamadeinhell.github.io/NextPin/"><img src="docs/assets/nextpin.png" width="100%" alt="NextPin — дневник силовых тренировок в Telegram. Открыть интерактивное демо" /></a>
 
 <p align="center">
